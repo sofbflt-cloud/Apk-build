@@ -1,13 +1,31 @@
-# Apk-build
+# PlayTube Android
 
-Repository initialized for the Apk-build project.
+تطبيق Android لمشروع PlayTube، مرتبط بخادم PHP الحالي عبر HTTPS. يحتوي المستودع على مشروع Kotlin/Android Studio وGitHub Actions لبناء APK تلقائيًا.
 
-## Current repository status
+## المزايا
+- إدخال رابط خادم PlayTube عند أول تشغيل.
+- فتح المنصة داخل تطبيق Android مع دعم JavaScript وDOM Storage.
+- تسجيل الدخول واستخدام صفحات المنصة الحالية.
+- رفع الملفات من منتقي ملفات Android.
+- تشغيل الفيديو بملء الشاشة.
+- الرجوع وإعادة التحميل وتنزيل الملفات.
+- حظر HTTP وشهادات TLS غير الموثوقة.
 
-This repository currently contains only this initialization README. The complete application source bundle and the latest UI changes have **not yet been pushed**.
+## البناء
+المتطلبات: JDK 17، Android SDK 35، Gradle 8.9.
 
-The source bundle is being shared separately for review. Do not treat this repository as a deployable application until the source files, dependency manifests, and CI workflows have been added and verified.
+```bash
+gradle --no-daemon assembleDebug
+```
 
-## Security
+الناتج: `app/build/outputs/apk/debug/app-debug.apk`.
 
-Do not commit GitHub tokens, OAuth client secrets, AI provider keys, encryption keys, keystores, or signing passwords. Add deployment secrets only through the hosting platform's secret manager after reviewing the deployment configuration.
+يمكن أيضًا تشغيل سير العمل **Android APK** من تبويب Actions، ثم تنزيل Artifact باسم `PlayTube-debug-apk`.
+
+## إعداد التطبيق
+ثبّت PlayTube PHP على خادم HTTPS مستقل، ثم افتح التطبيق وأدخل رابط الموقع. هذا المستودع يحتوي تطبيق Android فقط ولا يتضمن قاعدة البيانات أو ملفات الفيديو أو خادم PHP.
+
+## توضيح مهم
+هذه النسخة عميل Android مبني على WebView للاستفادة من صفحات وعمليات PlayTube الحالية. ليست إعادة كتابة Native مستقلة لكل واجهات API. بعض خصائص البث المباشر أو الكاميرا/الميكروفون قد تحتاج تكاملًا Native إضافيًا.
+
+راجع تراخيص PlayTube والمكتبات الأصلية قبل إعادة التوزيع التجاري.
