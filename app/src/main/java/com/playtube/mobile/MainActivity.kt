@@ -13,7 +13,7 @@ import android.widget.*
 import androidx.activity.result.contract.ActivityResultContracts
 import androidx.swiperefreshlayout.widget.SwipeRefreshLayout
 
-class MainActivity : android.app.Activity() {
+class MainActivity : androidx.activity.ComponentActivity() {
     private val prefs by lazy { getSharedPreferences("playtube", MODE_PRIVATE) }
     private var baseUrl: String
         get() = prefs.getString("url", "") ?: ""
